@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Demographic Shift | AARP International - The Journal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&family=Source+Serif+Pro:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --aarp-red: #ec1401;
+            --aarp-dark-red: #c91101;
+            --aarp-light-blue: #E8F4F8;
+            --aarp-cream: #F5F5F0;
+            --text-dark: #333333;
+            --text-medium: #4A4A4A;
+            --text-light: #666666;
+            --border-light: #E0E0E0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0a;
+            color: white;
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: white;
+            padding: 0.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.8rem;
+        }
+
+        .top-bar-logo {
+            font-weight: 700;
+            color: var(--aarp-red);
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .top-bar-links {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .top-bar-links a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .top-bar-links a:hover {
+            color: var(--aarp-red);
+        }
+
+        /* Main Header */
+        .main-header {
+            background: var(--aarp-red);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo {
+            font-family: 'Source Serif Pro', Georgia, serif;
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: white;
+            padding: 1rem 0;
+        }
+
+        .header-logo span {
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 0;
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1.25rem 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .main-nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .search-icon {
+            color: white;
+            font-size: 1.25rem;
+            padding: 1rem;
+            cursor: pointer;
+        }
+
+        /* Animation Container */
+        .animation-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            max-height: 700px;
+            min-height: 550px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f0f1a 100%);
+            overflow: hidden;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--aarp-red);
+            width: 0%;
+            z-index: 100;
+            transition: width 0.1s linear;
+        }
+
+        /* Scene Counter */
+        .scene-counter {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            z-index: 100;
+        }
+
+        /* Controls */
+        .controls {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .control-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .control-btn:hover {
+            border-color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .control-btn.active {
+            border-color: var(--aarp-red);
+            background: var(--aarp-red);
+        }
+
+        /* Sound Toggle */
+        .sound-toggle {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            z-index: 100;
+        }
+
+        /* Scene Base */
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.8s ease;
+            pointer-events: none;
+        }
+
+        .scene.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .scene.exit {
+            opacity: 0;
+            transform: scale(1.05);
+        }
+
+        /* Scene 1: Opening Globe */
+        .scene-1 .globe-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin-bottom: 2rem;
+        }
+
+        .globe {
+            width: 100%;
+            height: 100%;
+            border: 3px dashed rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            animation: spin 20s linear infinite;
+            position: relative;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .globe::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px dashed rgba(255,255,255,0.15);
+            border-radius: 50%;
+            transform: rotateY(60deg);
+        }
+
+        .scene-1 .intro-text {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.7);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scene 2: By 2050 */
+        .scene-2 .year-text {
+            font-family: 'Source Serif Pro', Georgia, serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInScale 0.8s ease forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .scene-2 .sub-text {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.7);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        /* Scene 3: Counter */
+        .scene-3 .counter-container {
+            text-align: center;
+        }
+
+        .counter-number {
+            font-family: 'Source Serif Pro', Georgia, serif;
+            font-size: 6rem;
+            font-weight: 700;
+            color: var(--aarp-red);
+            line-height: 1;
+        }
+
+        .counter-label {
+            font-size: 1.5rem;
+            color: white;
+            margin-top: 0.5rem;
+        }
+
+        .counter-context {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.6);
+            margin-top: 1rem;
+            max-width: 400px;
+        }
+
+        /* Scene 4: Map Highlight */
+        .scene-4 .map-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 2rem;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            border: 2px dashed rgba(255,255,255,0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: rgba(255,255,255,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder::before {
+            content: '🗺️';
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        .map-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 60% 50%, rgba(227, 24, 55, 0.3) 0%, transparent 50%);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .scene-4 .stat-text {
+            font-family: 'Source Serif Pro', Georgia, serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .scene-4 .stat-text .highlight {
+            color: var(--aarp-red);
+        }
+
+        .scene-4 .stat-subtext {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        /* Scene 5: Hope Shift */
+        .scene-5 {
+            background: linear-gradient(135deg, #0a2a1a 0%, #1a3a2a 100%);
+        }
+
+        .scene-5 .hope-text {
+            font-family: 'Source Serif Pro', Georgia, serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .innovation-dots {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .innovation-dot {
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .innovation-dot:nth-child(1) { animation-delay: 0.2s; }
+        .innovation-dot:nth-child(2) { animation-delay: 0.4s; }
+        .innovation-dot:nth-child(3) { animation-delay: 0.6s; }
+
+        .innovation-dot .dot-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 0.5rem;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .innovation-dot .dot-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Scene 6: End Card */
+        .scene-6 {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+        }
+
+        .scene-6 .end-title {
+            font-family: 'Source Serif Pro', Georgia, serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .scene-6 .end-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .cta-btn.primary {
+            background: var(--aarp-red);
+            color: white;
+        }
+
+        .cta-btn.primary:hover {
+            background: var(--aarp-dark-red);
+            transform: translateY(-2px);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .cta-btn.secondary:hover {
+            border-color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .replay-btn {
+            margin-top: 1.5rem;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .replay-btn:hover {
+            color: white;
+        }
+
+        /* Wireframe Label */
+        .wireframe-label {
+            position: absolute;
+            bottom: 6rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 100;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--aarp-cream);
+            padding: 2.5rem 2rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Source Serif Pro', Georgia, serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #498ea1;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #498ea1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .social-icons span {
+            width: 28px;
+            height: 28px;
+            background: #498ea1;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .footer-bottom-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .top-bar-links, .main-nav {
+                display: none;
+            }
+
+            .animation-container {
+                min-height: 100vh;
+                max-height: none;
+            }
+
+            .scene {
+                padding: 2rem 1.5rem;
+            }
+
+            .scene-2 .year-text {
+                font-size: 3rem;
+            }
+
+            .counter-number {
+                font-size: 4rem;
+            }
+
+            .scene-4 .stat-text {
+                font-size: 1.75rem;
+            }
+
+            .scene-5 .hope-text,
+            .scene-6 .end-title {
+                font-size: 1.75rem;
+            }
+
+            .innovation-dots {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .cta-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-logo">AARP LOGO</div>
+        <div class="top-bar-links">
+            <a href="#">✉ CONTACT US</a>
+            <a href="#">AARP.ORG</a>
+            <span>🌐 Select Language ▾</span>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="header-logo">AARP<span>International</span></div>
+        <nav class="main-nav">
+            <a href="#">The Journal ▾</a>
+            <a href="#">Initiatives ▾</a>
+            <a href="#">Living 100</a>
+            <a href="#">Resources ▾</a>
+            <a href="#">News & Events ▾</a>
+            <a href="#">About Us</a>
+        </nav>
+        <div class="search-icon">🔍</div>
+    </header>
+
+    <!-- Animation Container -->
+    <div class="animation-container">
+        <!-- Progress Bar -->
+        <div class="progress-bar" id="progressBar"></div>
+
+        <!-- Scene Counter -->
+        <div class="scene-counter">
+            <span id="currentScene">1</span> / 6
+        </div>
+
+        <!-- Sound Toggle (placeholder) -->
+        <div class="sound-toggle">
+            <button class="control-btn" id="soundBtn" title="Sound Off">🔇</button>
+        </div>
+
+        <!-- Wireframe Label -->
+        <div class="wireframe-label">⬜ WIREFRAME PREVIEW ONLY — NOT ACTUAL SCRIPT — THIS WOULD BE A 60-SECOND EXPLAINER VIDEO</div>
+
+        <!-- Scene 1: Opening Globe -->
+        <div class="scene scene-1 active" id="scene-1">
+            <div class="globe-container">
+                <div class="globe">🌍</div>
+            </div>
+            <div class="intro-text">The World Is Changing</div>
+        </div>
+
+        <!-- Scene 2: By 2050 -->
+        <div class="scene scene-2" id="scene-2">
+            <div class="year-text">By 2050...</div>
+            <div class="sub-text">A demographic revolution will reshape our world</div>
+        </div>
+
+        <!-- Scene 3: Counter -->
+        <div class="scene scene-3" id="scene-3">
+            <div class="counter-container">
+                <div class="counter-number"><span id="counter">0</span> billion</div>
+                <div class="counter-label">people will be 65 or older</div>
+                <div class="counter-context">That's more than the entire population of China and India combined today.</div>
+            </div>
+        </div>
+
+        <!-- Scene 4: Map / 80% Stat -->
+        <div class="scene scene-4" id="scene-4">
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <div class="map-pulse"></div>
+                </div>
+            </div>
+            <div class="stat-text">
+                <span class="highlight">80%</span> will live in low- and<br>middle-income countries
+            </div>
+            <div class="stat-subtext">A shift that's already underway</div>
+        </div>
+
+        <!-- Scene 5: Hope / Innovation -->
+        <div class="scene scene-5" id="scene-5">
+            <div class="hope-text">But innovators aren't waiting.</div>
+            <div class="innovation-dots">
+                <div class="innovation-dot">
+                    <div class="dot-icon">🏛️</div>
+                    <div class="dot-label">Universal Pensions</div>
+                </div>
+                <div class="innovation-dot">
+                    <div class="dot-icon">🏥</div>
+                    <div class="dot-label">Community Care</div>
+                </div>
+                <div class="innovation-dot">
+                    <div class="dot-icon">🤝</div>
+                    <div class="dot-label">Intergenerational Programs</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 6: End Card -->
+        <div class="scene scene-6" id="scene-6">
+            <div class="end-title">The world is changing.</div>
+            <div class="end-subtitle">See who's leading the way.</div>
+            <div class="cta-buttons">
+                <a href="#" class="cta-btn primary">
+                    Explore The Journal
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+                <button class="cta-btn secondary" onclick="shareExperience()">
+                    Share This
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                </button>
+            </div>
+            <button class="replay-btn" onclick="restart()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                Watch Again
+            </button>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn" id="prevBtn" onclick="prevScene()" title="Previous">⏮</button>
+            <button class="control-btn active" id="playPauseBtn" onclick="togglePlayPause()" title="Pause">⏸</button>
+            <button class="control-btn" id="nextBtn" onclick="nextScene()" title="Next">⏭</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Journal</h4>
+                <a href="#">Current Edition</a>
+                <a href="#">Past Editions</a>
+                <a href="#">Sign Up for The Journal</a>
+            </div>
+            <div class="footer-section">
+                <h4>Initiatives</h4>
+                <a href="#">AARP at the UN</a>
+                <a href="#">Future of Work</a>
+                <a href="#">Living, Learning & Earning Longer</a>
+                <a href="#">Population Aging</a>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <div class="social-icons">
+                    <span>f</span>
+                    <span>X</span>
+                    <span>▶</span>
+                    <span>in</span>
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2025 AARP | 601 E St NW, Washington, District of Columbia 20004 US</div>
+            <div class="footer-bottom-links">
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Do Not Sell My Personal Information</a>
+                <a href="#">Your California Privacy Rights</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Configuration - Scene durations in milliseconds
+        const SCENE_DURATIONS = [
+            5000,  // Scene 1: Globe intro (5s)
+            4000,  // Scene 2: By 2050 (4s)
+            8000,  // Scene 3: Counter animation (8s)
+            6000,  // Scene 4: 80% map (6s)
+            6000,  // Scene 5: Innovation (6s)
+            0      // Scene 6: End card (stays)
+        ];
+
+        const TOTAL_DURATION = SCENE_DURATIONS.reduce((a, b) => a + b, 0) || 29000;
+
+        let currentSceneIndex = 0;
+        let isPlaying = true;
+        let sceneTimer = null;
+        let progressStartTime = null;
+        let elapsedBeforePause = 0;
+
+        // Initialize
+        function init() {
+            startProgress();
+            scheduleNextScene();
+        }
+
+        // Progress bar
+        function startProgress() {
+            progressStartTime = Date.now();
+            elapsedBeforePause = 0;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            if (!isPlaying) return;
+
+            const elapsed = elapsedBeforePause + (Date.now() - progressStartTime);
+            let totalElapsed = 0;
+
+            // Calculate elapsed time up to current scene
+            for (let i = 0; i < currentSceneIndex; i++) {
+                totalElapsed += SCENE_DURATIONS[i];
+            }
+
+            // Add progress within current scene
+            const sceneElapsed = elapsed;
+            const sceneDuration = SCENE_DURATIONS[currentSceneIndex] || 1000;
+            const sceneProgress = Math.min(sceneElapsed / sceneDuration, 1);
+
+            totalElapsed += sceneDuration * sceneProgress;
+
+            const overallProgress = (totalElapsed / TOTAL_DURATION) * 100;
+            document.getElementById('progressBar').style.width = Math.min(overallProgress, 100) + '%';
+
+            if (isPlaying && currentSceneIndex < 5) {
+                requestAnimationFrame(updateProgress);
+            }
+        }
+
+        // Scene transitions
+        function showScene(index) {
+            // Hide all scenes
+            document.querySelectorAll('.scene').forEach((scene, i) => {
+                scene.classList.remove('active', 'exit');
+                if (i < index) scene.classList.add('exit');
+            });
+
+            // Show current scene
+            const scene = document.getElementById(`scene-${index + 1}`);
+            scene.classList.add('active');
+
+            // Update counter display
+            document.getElementById('currentScene').textContent = index + 1;
+
+            // Special handling for counter scene
+            if (index === 2) {
+                animateCounter();
+            }
+
+            currentSceneIndex = index;
+        }
+
+        function scheduleNextScene() {
+            if (!isPlaying) return;
+
+            const duration = SCENE_DURATIONS[currentSceneIndex];
+            
+            if (duration > 0) {
+                sceneTimer = setTimeout(() => {
+                    if (currentSceneIndex < 5) {
+                        currentSceneIndex++;
+                        showScene(currentSceneIndex);
+                        progressStartTime = Date.now();
+                        elapsedBeforePause = 0;
+                        scheduleNextScene();
+                    }
+                }, duration);
+            }
+        }
+
+        function nextScene() {
+            clearTimeout(sceneTimer);
+            if (currentSceneIndex < 5) {
+                currentSceneIndex++;
+                showScene(currentSceneIndex);
+                progressStartTime = Date.now();
+                elapsedBeforePause = 0;
+                if (isPlaying) scheduleNextScene();
+            }
+        }
+
+        function prevScene() {
+            clearTimeout(sceneTimer);
+            if (currentSceneIndex > 0) {
+                currentSceneIndex--;
+                showScene(currentSceneIndex);
+                progressStartTime = Date.now();
+                elapsedBeforePause = 0;
+                if (isPlaying) scheduleNextScene();
+            }
+        }
+
+        function togglePlayPause() {
+            isPlaying = !isPlaying;
+            const btn = document.getElementById('playPauseBtn');
+            
+            if (isPlaying) {
+                btn.textContent = '⏸';
+                btn.classList.add('active');
+                progressStartTime = Date.now();
+                updateProgress();
+                scheduleNextScene();
+            } else {
+                btn.textContent = '▶';
+                btn.classList.remove('active');
+                clearTimeout(sceneTimer);
+                elapsedBeforePause += Date.now() - progressStartTime;
+            }
+        }
+
+        function restart() {
+            clearTimeout(sceneTimer);
+            currentSceneIndex = 0;
+            isPlaying = true;
+            
+            document.getElementById('playPauseBtn').textContent = '⏸';
+            document.getElementById('playPauseBtn').classList.add('active');
+            document.getElementById('progressBar').style.width = '0%';
+            
+            showScene(0);
+            startProgress();
+            scheduleNextScene();
+        }
+
+        // Counter animation
+        function animateCounter() {
+            const counterEl = document.getElementById('counter');
+            const target = 2.1;
+            const duration = 3000;
+            const startTime = Date.now();
+
+            function update() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Easing function
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = (target * eased).toFixed(1);
+                
+                counterEl.textContent = current;
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+
+            update();
+        }
+
+        // Share
+        function shareExperience() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'The Demographic Shift - AARP International',
+                    text: 'By 2050, 2.1 billion people will be 65+. 80% will live in low- and middle-income countries. See who\'s leading the way.',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Link copied to clipboard!');
+            }
+        }
+
+        // Sound toggle (placeholder)
+        document.getElementById('soundBtn').addEventListener('click', function() {
+            this.textContent = this.textContent === '🔇' ? '🔊' : '🔇';
+        });
+
+        // Keyboard controls
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ') {
+                e.preventDefault();
+                togglePlayPause();
+            } else if (e.key === 'ArrowRight') {
+                nextScene();
+            } else if (e.key === 'ArrowLeft') {
+                prevScene();
+            } else if (e.key === 'r') {
+                restart();
+            }
+        });
+
+        // Start on load
+        init();
+    </script>
+</body>
+</html>

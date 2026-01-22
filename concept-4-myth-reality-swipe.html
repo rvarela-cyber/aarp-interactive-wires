@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myth vs. Reality | AARP International - The Journal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&family=Source+Serif+Pro:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --aarp-red: #ec1401;
+            --aarp-dark-red: #c91101;
+            --aarp-light-blue: #E8F4F8;
+            --aarp-cream: #F5F5F0;
+            --text-dark: #333333;
+            --text-medium: #4A4A4A;
+            --text-light: #666666;
+            --border-light: #E0E0E0;
+            --myth-color: #E74C3C;
+            --reality-color: #27AE60;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--aarp-cream);
+            color: var(--text-dark);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Header styles */
+        .top-bar {
+            background: white;
+            padding: 0.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.8rem;
+        }
+        .top-bar-logo { font-weight: 700; color: var(--aarp-red); font-size: 1.25rem; }
+        .top-bar-links { display: flex; gap: 1.5rem; color: var(--text-light); }
+        .top-bar-links a { color: var(--text-light); text-decoration: none; }
+
+        .main-header {
+            background: var(--aarp-red);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-logo {
+            font-family: 'Source Serif Pro', serif;
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: white;
+            padding: 1rem 0;
+        }
+        .header-logo span { font-weight: 400; opacity: 0.95; }
+        .main-nav { display: flex; }
+        .main-nav a { color: white; text-decoration: none; padding: 1.25rem; font-size: 0.95rem; }
+        .main-nav a:hover { background: rgba(255,255,255,0.1); }
+
+        .breadcrumb {
+            background: white;
+            padding: 0.75rem 2rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+        .breadcrumb a { color: var(--text-light); text-decoration: none; }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #2C3E50 0%, #1a252f 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+        .hero-banner h1 {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 2.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .hero-banner h1 .myth { color: var(--myth-color); }
+        .hero-banner h1 .reality { color: var(--reality-color); }
+        .hero-banner p { opacity: 0.9; }
+
+        /* Main content */
+        .main-content {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Instructions */
+        .instructions {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--text-medium);
+        }
+        .swipe-hints {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 0.75rem;
+        }
+        .swipe-hint {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+        .swipe-hint.myth { color: var(--myth-color); }
+        .swipe-hint.reality { color: var(--reality-color); }
+        .swipe-hint svg { width: 20px; height: 20px; }
+
+        /* Card stack container */
+        .card-stack {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 320px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Individual card */
+        .swipe-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            cursor: grab;
+            user-select: none;
+            transition: box-shadow 0.3s;
+            overflow: hidden;
+        }
+        .swipe-card:active { cursor: grabbing; }
+        .swipe-card.behind {
+            transform: scale(0.95) translateY(10px);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        .swipe-card.far-behind {
+            transform: scale(0.9) translateY(20px);
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .card-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .card-question-mark {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .card-statement {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 1.4rem;
+            line-height: 1.5;
+            color: var(--text-dark);
+        }
+
+        .card-prompt {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Swipe indicators */
+        .swipe-indicator {
+            position: absolute;
+            top: 20px;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+        .swipe-indicator.myth {
+            left: 20px;
+            background: var(--myth-color);
+            color: white;
+            transform: rotate(-15deg);
+        }
+        .swipe-indicator.reality {
+            right: 20px;
+            background: var(--reality-color);
+            color: white;
+            transform: rotate(15deg);
+        }
+
+        /* Swipe buttons (for desktop/accessibility) */
+        .swipe-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        .swipe-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .swipe-btn svg { width: 32px; height: 32px; }
+        .swipe-btn.myth {
+            border-color: var(--myth-color);
+            color: var(--myth-color);
+        }
+        .swipe-btn.myth:hover {
+            background: var(--myth-color);
+            color: white;
+            transform: scale(1.1);
+        }
+        .swipe-btn.reality {
+            border-color: var(--reality-color);
+            color: var(--reality-color);
+        }
+        .swipe-btn.reality:hover {
+            background: var(--reality-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Progress dots */
+        .progress-dots {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-light);
+            transition: all 0.3s;
+        }
+        .progress-dot.active {
+            background: var(--aarp-red);
+            transform: scale(1.2);
+        }
+        .progress-dot.completed {
+            background: var(--text-light);
+        }
+
+        /* Reveal overlay */
+        .reveal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .reveal-overlay.visible { display: flex; }
+
+        .reveal-card {
+            background: white;
+            border-radius: 24px;
+            max-width: 480px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+            animation: revealBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes revealBounce {
+            0% { opacity: 0; transform: scale(0.5) rotate(-5deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .reveal-header {
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+        .reveal-header.myth { background: var(--myth-color); }
+        .reveal-header.reality { background: var(--reality-color); }
+        .reveal-header.correct { background: var(--reality-color); }
+        .reveal-header.incorrect { background: var(--myth-color); }
+
+        .reveal-badge {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .reveal-verdict {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        .reveal-reaction {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .reveal-body {
+            padding: 2rem;
+        }
+        .reveal-statement {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            font-style: italic;
+        }
+        .reveal-explanation {
+            color: var(--text-dark);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        .reveal-explanation strong {
+            color: var(--aarp-red);
+        }
+
+        .reveal-actions {
+            padding: 0 2rem 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .next-btn {
+            flex: 1;
+            background: var(--aarp-red);
+            border: none;
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .next-btn:hover { background: var(--aarp-dark-red); }
+        .share-btn {
+            background: white;
+            border: 2px solid var(--border-light);
+            color: var(--text-dark);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .share-btn:hover { border-color: var(--aarp-red); color: var(--aarp-red); }
+
+        .reveal-source {
+            padding: 0 2rem 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* Confetti canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1001;
+        }
+
+        /* End state */
+        .end-state {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 450px;
+        }
+        .end-state.visible { display: block; }
+        .end-state h2 {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        .end-state p {
+            color: var(--text-medium);
+            margin-bottom: 1.5rem;
+        }
+        .end-state .cta-btn {
+            background: var(--aarp-red);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 0.5rem;
+        }
+        .end-state .cta-btn:hover { background: var(--aarp-dark-red); }
+        .end-state .restart-btn {
+            background: white;
+            border: 2px solid var(--border-light);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+        .end-state .restart-btn:hover { border-color: var(--aarp-red); color: var(--aarp-red); }
+
+        /* Footer */
+        .footer {
+            background: var(--aarp-cream);
+            padding: 2.5rem 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-light);
+        }
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+        .footer-section h4 {
+            font-family: 'Source Serif Pro', serif;
+            color: #498ea1;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        .footer-section a {
+            display: block;
+            color: #498ea1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .social-icons { display: flex; gap: 1rem; margin-top: 0.5rem; }
+        .social-icons span {
+            width: 28px;
+            height: 28px;
+            background: #498ea1;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        .footer-bottom-links { display: flex; gap: 1.5rem; }
+        .footer-bottom-links a { color: var(--text-light); text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .main-nav { display: none; }
+            .footer-content { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .card-statement { font-size: 1.2rem; }
+            .swipe-hints { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="top-bar">
+        <div class="top-bar-logo">AARP LOGO</div>
+        <div class="top-bar-links">
+            <a href="#">✉ CONTACT US</a>
+            <a href="#">AARP.ORG</a>
+            <span>🌐 Select Language ▾</span>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="header-logo">AARP<span>International</span></div>
+        <nav class="main-nav">
+            <a href="#">The Journal ▾</a>
+            <a href="#">Initiatives ▾</a>
+            <a href="#">Living 100</a>
+            <a href="#">Resources ▾</a>
+            <a href="#">News & Events ▾</a>
+            <a href="#">About Us</a>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="#">Home</a> › <a href="#">Sample Content</a> › Myth vs. Reality
+    </div>
+
+    <div class="hero-banner">
+        <h1><span class="myth">Myth</span> vs. <span class="reality">Reality</span></h1>
+        <p>Test your assumptions about global aging</p>
+    </div>
+
+    <main class="main-content">
+        <div class="instructions">
+            <p>Is this statement a myth or reality? Swipe or tap to decide.</p>
+            <div class="swipe-hints">
+                <div class="swipe-hint myth">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    <span>MYTH</span>
+                </div>
+                <div class="swipe-hint reality">
+                    <span>REALITY</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-stack" id="cardStack">
+            <!-- Cards will be generated by JS -->
+        </div>
+
+        <div class="swipe-buttons">
+            <button class="swipe-btn myth" onclick="handleSwipe('myth')" aria-label="Myth">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <button class="swipe-btn reality" onclick="handleSwipe('reality')" aria-label="Reality">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M20 6L9 17l-5-5"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="progress-dots" id="progressDots">
+            <!-- Dots generated by JS -->
+        </div>
+
+        <div class="end-state" id="endState">
+            <h2>🎉 You've explored all the cards!</h2>
+            <p>Global aging is full of surprises. Dive deeper into these stories in The Journal's 16th Edition.</p>
+            <button class="cta-btn">READ THE JOURNAL</button>
+            <button class="restart-btn" onclick="restartGame()">Play Again</button>
+        </div>
+    </main>
+
+    <!-- Reveal Overlay -->
+    <div class="reveal-overlay" id="revealOverlay" onclick="closeReveal(event)">
+        <div class="reveal-card" onclick="event.stopPropagation()">
+            <div class="reveal-header" id="revealHeader">
+                <div class="reveal-badge" id="revealBadge">🎯</div>
+                <div class="reveal-verdict" id="revealVerdict">MYTH</div>
+                <div class="reveal-reaction" id="revealReaction">You got it!</div>
+            </div>
+            <div class="reveal-body">
+                <p class="reveal-statement" id="revealStatement">"Statement goes here"</p>
+                <p class="reveal-explanation" id="revealExplanation">Explanation goes here.</p>
+            </div>
+            <div class="reveal-actions">
+                <button class="next-btn" id="nextBtn" onclick="nextCard()">Next Card →</button>
+                <button class="share-btn">Share</button>
+            </div>
+            <p class="reveal-source" id="revealSource">Source: The Journal, 16th Edition</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Journal</h4>
+                <a href="#">Current Edition</a>
+                <a href="#">Past Editions</a>
+                <a href="#">Sign Up for The Journal</a>
+            </div>
+            <div class="footer-section">
+                <h4>Initiatives</h4>
+                <a href="#">AARP at the UN</a>
+                <a href="#">Future of Work</a>
+                <a href="#">Living, Learning & Earning Longer</a>
+                <a href="#">Population Aging</a>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <div class="social-icons">
+                    <span>f</span>
+                    <span>X</span>
+                    <span>▶</span>
+                    <span>in</span>
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2025 AARP | 601 E St NW, Washington, District of Columbia 20004 US</div>
+            <div class="footer-bottom-links">
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Do Not Sell My Personal Information</a>
+                <a href="#">Your California Privacy Rights</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Card data
+        const cards = [
+            {
+                statement: "Most countries will have 50+ years to prepare for their aging populations.",
+                answer: "myth",
+                explanation: "<strong>High-income countries had about 100 years</strong> to adapt to aging populations. Many low- and middle-income countries? <strong>Less than 20 years.</strong> They're aging 5x faster — with a fraction of the infrastructure.",
+                source: "Source: The Journal, 16th Edition"
+            },
+            {
+                statement: "Africa's older adult population will double by 2050.",
+                answer: "myth",
+                explanation: "Africa's older population won't just double. It will <strong>increase by more than 400%</strong>. Africa is the fastest aging continent on Earth — a demographic shift that will reshape communities, economies, and families.",
+                source: "Source: The Journal, 16th Edition"
+            },
+            {
+                statement: "Universal pension programs are too expensive for low-income countries to implement.",
+                answer: "myth",
+                explanation: "<strong>Zanzibar launched a universal pension</strong> for all citizens 70+ — and increased it by 150% in 2022. Kenya provides monthly cash transfers to older adults. Innovation isn't about wealth. <strong>It's about will.</strong>",
+                source: "Source: The Journal, 16th Edition"
+            },
+            {
+                statement: "Japan has the world's highest life expectancy.",
+                answer: "reality",
+                explanation: "<strong>Japan leads the world</strong> with a life expectancy of 84+ years. Their secret? A combination of diet, universal healthcare, strong social bonds, and the cultural concept of <strong>ikigai</strong> — having a purpose in life.",
+                source: "Source: The Journal, 16th Edition"
+            },
+            {
+                statement: "By 2050, there will be more people over 60 than children under 15 globally.",
+                answer: "reality",
+                explanation: "For the first time in human history, <strong>older adults will outnumber children</strong>. By 2050, there will be 2.1 billion people over 60 — more than the entire population of children under 15. We're witnessing an unprecedented demographic shift.",
+                source: "Source: WHO / The Journal, 16th Edition"
+            },
+            {
+                statement: "Dementia primarily affects wealthy countries.",
+                answer: "myth",
+                explanation: "By 2050, <strong>over 70% of people with dementia will live in low- and middle-income countries</strong>. Yet these nations have the fewest resources for diagnosis, treatment, and care. Kochi, India became the first dementia-friendly city in Asia to address this gap.",
+                source: "Source: The Journal, 16th Edition"
+            }
+        ];
+
+        let currentIndex = 0;
+        let isDragging = false;
+        let startX = 0;
+        let currentX = 0;
+
+        // Initialize
+        function init() {
+            renderCards();
+            renderProgressDots();
+            setupSwipeHandlers();
+        }
+
+        function renderCards() {
+            const stack = document.getElementById('cardStack');
+            stack.innerHTML = '';
+
+            // Render cards in reverse order so first card is on top
+            for (let i = Math.min(currentIndex + 2, cards.length - 1); i >= currentIndex; i--) {
+                const card = document.createElement('div');
+                card.className = 'swipe-card';
+                if (i === currentIndex + 1) card.classList.add('behind');
+                if (i === currentIndex + 2) card.classList.add('far-behind');
+                card.dataset.index = i;
+                
+                card.innerHTML = `
+                    <div class="swipe-indicator myth">MYTH</div>
+                    <div class="swipe-indicator reality">REALITY</div>
+                    <div class="card-content">
+                        <div class="card-question-mark">❓</div>
+                        <p class="card-statement">"${cards[i].statement}"</p>
+                        <p class="card-prompt">Myth or Reality?</p>
+                    </div>
+                `;
+                stack.appendChild(card);
+            }
+        }
+
+        function renderProgressDots() {
+            const dots = document.getElementById('progressDots');
+            dots.innerHTML = '';
+            cards.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                if (i === currentIndex) dot.classList.add('active');
+                if (i < currentIndex) dot.classList.add('completed');
+                dots.appendChild(dot);
+            });
+        }
+
+        function setupSwipeHandlers() {
+            const stack = document.getElementById('cardStack');
+            
+            // Mouse events
+            stack.addEventListener('mousedown', startDrag);
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', endDrag);
+            
+            // Touch events
+            stack.addEventListener('touchstart', startDrag, { passive: true });
+            document.addEventListener('touchmove', drag, { passive: true });
+            document.addEventListener('touchend', endDrag);
+        }
+
+        function startDrag(e) {
+            const card = document.querySelector('.swipe-card:not(.behind):not(.far-behind)');
+            if (!card) return;
+            
+            isDragging = true;
+            startX = e.type === 'mousedown' ? e.clientX : e.touches[0].clientX;
+            card.style.transition = 'none';
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            
+            const card = document.querySelector('.swipe-card:not(.behind):not(.far-behind)');
+            if (!card) return;
+            
+            currentX = (e.type === 'mousemove' ? e.clientX : e.touches[0].clientX) - startX;
+            
+            const rotation = currentX * 0.1;
+            card.style.transform = `translateX(${currentX}px) rotate(${rotation}deg)`;
+            
+            // Show indicators
+            const mythIndicator = card.querySelector('.swipe-indicator.myth');
+            const realityIndicator = card.querySelector('.swipe-indicator.reality');
+            
+            if (currentX < -50) {
+                mythIndicator.style.opacity = Math.min(1, Math.abs(currentX) / 100);
+                realityIndicator.style.opacity = 0;
+            } else if (currentX > 50) {
+                realityIndicator.style.opacity = Math.min(1, currentX / 100);
+                mythIndicator.style.opacity = 0;
+            } else {
+                mythIndicator.style.opacity = 0;
+                realityIndicator.style.opacity = 0;
+            }
+        }
+
+        function endDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+            
+            const card = document.querySelector('.swipe-card:not(.behind):not(.far-behind)');
+            if (!card) return;
+            
+            card.style.transition = 'transform 0.3s ease';
+            
+            if (currentX < -100) {
+                handleSwipe('myth');
+            } else if (currentX > 100) {
+                handleSwipe('reality');
+            } else {
+                // Snap back
+                card.style.transform = 'translateX(0) rotate(0)';
+                card.querySelector('.swipe-indicator.myth').style.opacity = 0;
+                card.querySelector('.swipe-indicator.reality').style.opacity = 0;
+            }
+            
+            currentX = 0;
+        }
+
+        function handleSwipe(choice) {
+            if (currentIndex >= cards.length) return;
+            
+            const card = document.querySelector('.swipe-card:not(.behind):not(.far-behind)');
+            if (!card) return;
+            
+            const direction = choice === 'myth' ? -1 : 1;
+            const cardData = cards[currentIndex];
+            const isCorrect = choice === cardData.answer;
+            
+            // Animate card off screen
+            card.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
+            card.style.transform = `translateX(${direction * 500}px) rotate(${direction * 30}deg)`;
+            card.style.opacity = '0';
+            
+            // Show reveal after animation
+            setTimeout(() => {
+                showReveal(cardData, isCorrect);
+            }, 400);
+        }
+
+        function showReveal(cardData, isCorrect) {
+            const overlay = document.getElementById('revealOverlay');
+            const header = document.getElementById('revealHeader');
+            const badge = document.getElementById('revealBadge');
+            const verdict = document.getElementById('revealVerdict');
+            const reaction = document.getElementById('revealReaction');
+            const statement = document.getElementById('revealStatement');
+            const explanation = document.getElementById('revealExplanation');
+            const source = document.getElementById('revealSource');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // Set content
+            verdict.textContent = cardData.answer.toUpperCase();
+            statement.textContent = `"${cardData.statement}"`;
+            explanation.innerHTML = cardData.explanation;
+            source.textContent = cardData.source;
+            
+            // Set header style based on answer
+            header.className = 'reveal-header ' + cardData.answer;
+            
+            if (isCorrect) {
+                badge.textContent = '🎯';
+                reaction.textContent = 'You got it!';
+                // Trigger confetti
+                setTimeout(launchConfetti, 100);
+            } else {
+                badge.textContent = '🔄';
+                reaction.textContent = 'Plot twist!';
+            }
+            
+            // Update button text
+            if (currentIndex >= cards.length - 1) {
+                nextBtn.textContent = 'See Results';
+            } else {
+                nextBtn.textContent = 'Next Card →';
+            }
+            
+            overlay.classList.add('visible');
+        }
+
+        function closeReveal(e) {
+            if (e && !e.target.classList.contains('reveal-overlay')) return;
+            document.getElementById('revealOverlay').classList.remove('visible');
+        }
+
+        function nextCard() {
+            document.getElementById('revealOverlay').classList.remove('visible');
+            currentIndex++;
+            
+            if (currentIndex >= cards.length) {
+                // Show end state
+                document.getElementById('cardStack').style.display = 'none';
+                document.querySelector('.swipe-buttons').style.display = 'none';
+                document.querySelector('.instructions').style.display = 'none';
+                document.getElementById('endState').classList.add('visible');
+            } else {
+                renderCards();
+                renderProgressDots();
+            }
+        }
+
+        function restartGame() {
+            currentIndex = 0;
+            document.getElementById('cardStack').style.display = 'block';
+            document.querySelector('.swipe-buttons').style.display = 'flex';
+            document.querySelector('.instructions').style.display = 'block';
+            document.getElementById('endState').classList.remove('visible');
+            renderCards();
+            renderProgressDots();
+        }
+
+        // Confetti animation
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const confetti = [];
+            const colors = ['#E31837', '#27AE60', '#F1C40F', '#3498DB', '#9B59B6', '#E67E22'];
+            
+            for (let i = 0; i < 150; i++) {
+                confetti.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 20,
+                    vy: (Math.random() - 0.5) * 20 - 10,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 10 + 5,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10
+                });
+            }
+            
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                confetti.forEach(c => {
+                    c.x += c.vx;
+                    c.y += c.vy;
+                    c.vy += 0.5; // gravity
+                    c.rotation += c.rotationSpeed;
+                    c.vx *= 0.99;
+                    
+                    ctx.save();
+                    ctx.translate(c.x, c.y);
+                    ctx.rotate(c.rotation * Math.PI / 180);
+                    ctx.fillStyle = c.color;
+                    ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size / 2);
+                    ctx.restore();
+                });
+                
+                frame++;
+                if (frame < 120) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('revealOverlay').classList.contains('visible')) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    nextCard();
+                }
+            } else {
+                if (e.key === 'ArrowLeft') handleSwipe('myth');
+                if (e.key === 'ArrowRight') handleSwipe('reality');
+            }
+        });
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
